@@ -1,0 +1,29 @@
+name: Verify public Tiqany pages
+on:
+  push:
+    branches: ['verify/public-site']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch both pages without authentication
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=https://moatezabofakher-hub.github.io
+          for i in {1..12}; do
+            if curl -fsSL --max-time 20 "$origin/" -o home.html &&
+               curl -fsSL --max-time 20 "$origin/privacy/" -o privacy.html &&
+               grep -Fq 'google-site-verification' home.html &&
+               grep -Fq 'التقني للمحاسبة' home.html &&
+               grep -Fq 'سياسة خصوصية النسخ الاحتياطي' privacy.html &&
+               grep -Fq 'drive.file' privacy.html &&
+               grep -Fq 'تطبيق موظف البيع' privacy.html; then
+              echo 'Both public pages returned successfully with the expected content.'
+              exit 0
+            fi
+            sleep 7
+          done
+          exit 1
