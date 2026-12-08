@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة تحديثات التقني</title>
+<link rel="icon" href="./assets/main.png"><link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./manage.css">
+<script src="./releases.js" defer></script><script src="./manage.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="frame nav"><a class="brand" href="./"><img src="./assets/main.png" width="41" height="41" alt=""><span>التقني</span></a><nav aria-label="التنقّل"><a href="./">مركز التحميل</a><a href="./contact.html">تواصل معنا</a></nav></div></header>
+<main class="owner frame">
+<h1>إدارة التحديثات</h1>
+<p>اختر التطبيق والإصدار لفتح صفحة رفع المثبّت في حساب التقني على GitHub.</p>
+<form id="update">
+<label for="target">التطبيق والنظام</label><select id="target" required><option value="">اختر النسخة</option></select>
+<div class="numbers"><label>رقم الإصدار<input id="version" placeholder="3.5.187" inputmode="decimal" pattern="[0-9]+(\.[0-9]+){0,3}" dir="ltr" required maxlength="30" title="مثل 3.5.187"></label><label>رقم البناء (اختياري)<input id="build" placeholder="204" inputmode="numeric" pattern="[0-9]+" maxlength="12" dir="ltr"></label></div>
+<div id="tag-panel" class="tag-panel" hidden>
+<label for="tag">وسم الإصدار في GitHub</label>
+<div class="tag-value"><input id="tag" readonly dir="ltr" spellcheck="false"><button id="copy-tag" type="button">نسخ الوسم</button></div>
+<p class="hint">إذا طلب GitHub إنشاء وسم، الصق هذا النص في حقل <bdi lang="en">Choose a tag</bdi> ثم اختر <bdi lang="en">Create new tag</bdi>.</p>
+<p class="hint" id="copy-status" aria-live="polite"></p>
+</div>
+<p class="hint" id="hint">اختر ملف التثبيت النهائي الموقّع لهذا التطبيق.</p>
+<button class="primary" type="submit" id="open" disabled>متابعة إلى رفع الملف</button>
+<p id="status" role="status" hidden></p>
+</form>
+<section><h2>نشر الملف من جهازك</h2>
+<ol><li>سجّل الدخول إلى حساب GitHub الذي تدير منه المستودع. افتح نموذج الرفع بالزر أعلاه، ثم أكّد إنشاء وسم الإصدار إذا طلبه GitHub.</li><li>اسحب ملف تثبيت واحداً إلى خانة المرفقات وانتظر حتى يكتمل رفعه.</li><li>اضغط <bdi lang="en">Publish release</bdi> ليظهر الإصدار للعملاء. يمكنك استخدام <bdi lang="en">Save draft</bdi> للمتابعة لاحقاً.</li></ol>
+<a id="history" hidden>فتح الإصدارات والمسودات في GitHub</a></section>
+</main>
+</body></html>

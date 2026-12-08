@@ -1,0 +1,26 @@
+.contact-page { min-height: 100vh; }
+.contact-back, .phone, .whatsapp, .email-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; }
+.contact-back { color: var(--green); font-size: .95rem; font-weight: 550; }
+.contact-back span { font-size: 1.2rem; }
+.contact-main { width: min(100% - 2.5rem, 45rem); margin: clamp(2rem,7vw,5.4rem) auto; }
+.contact-main h1 { font-size: clamp(2.4rem,7vw,3.8rem); line-height: 1.22; font-weight: 700; letter-spacing: -.04em; margin: 0; }
+.contact-intro { color: var(--muted); margin: 1rem 0 2rem; line-height: 1.8; max-width: 39em; }
+.contact-panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.1rem,4vw,2rem); margin-top: 1rem; }
+.contact-panel h2 { margin: 0 0 .75rem; font-size: 1.15rem; line-height: 1.5; }
+.phone-list { margin: 0; padding: 0; list-style: none; }
+.phone-list li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem .8rem; padding: .8rem 0; }
+.phone-list li + li { border-top: 1px solid var(--line); }
+.phone-list li:last-child { padding-bottom: 0; }
+.contact-page a svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.phone { color: var(--green); }
+.phone bdi { font-size: clamp(1rem,3.5vw,1.25rem); font-weight: 550; letter-spacing: .015em; }
+.whatsapp { border-radius: 10px; background: #e7f7e9; color: #145c32; border: 1px solid #b5ddbe; padding: .42rem .85rem; font-size: .96rem; font-weight: 560; }
+.whatsapp:hover { background: #d8f0dc; }
+.email-link { max-width: 100%; color: var(--green); overflow-wrap: anywhere; }
+.phone:hover bdi, .email-link:hover bdi, .contact-back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.contact-symbols { height: 0; width: 0; position: absolute; overflow: hidden; }
+@media (max-width: 400px) {
+  .contact-main { width: calc(100% - 1.6rem); }
+  .contact-panel { padding: 1rem; }
+  .contact-page .whatsapp { padding-inline: .65rem; }
+}

@@ -1,0 +1,33 @@
+name: Refresh the Tiqany download catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tiqany-download-catalog.yml'
+      - '.github/scripts/tiqany-download-catalog.py'
+  release:
+    types: [published, edited, unpublished, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiqany-public-download-catalog
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'moatezabofakher-hub/moatezabofakher-hub.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Read the publisher from the website's main branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Update the public installer catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/tiqany-download-catalog.py

@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-08T05:35:38Z",
+  "releases": {
+    "guarantee-win64": {
+      "id": "848918659",
+      "key": "guarantee-win64",
+      "name": "Al-Thamman-Windows-Setup-0.11.34-x64-Signed.msi",
+      "version": "0.11.34",
+      "size": 160665600,
+      "sha256": "67107544ca78c5ff41c4200c639859e0ec99e6895da499c0088aa773ff2205fd",
+      "url": "https://github.com/moatezabofakher-hub/moatezabofakher-hub.github.io/releases/download/guarantee-win64-v0.11.34/Al-Thamman-Windows-Setup-0.11.34-x64-Signed.msi",
+      "updatedAt": "2026-12-08T05:32:58Z"
+    },
+    "employee-android": {
+      "id": "848918558",
+      "key": "employee-android",
+      "name": "Tiqany-Acc-Agent-3.5.187-Build203.apk",
+      "version": "3.5.187 · بناء 203",
+      "size": 5451923,
+      "sha256": "8bd93a2b69c8b483e2e5839cfe0b471cdb54f6104c75ca7aa5f76b8180d1a711",
+      "url": "https://github.com/moatezabofakher-hub/moatezabofakher-hub.github.io/releases/download/employee-android-v3.5.187-b203/Tiqany-Acc-Agent-3.5.187-Build203.apk",
+      "updatedAt": "2026-12-08T05:32:51Z"
+    },
+    "guarantee-android": {
+      "id": "848918539",
+      "key": "guarantee-android",
+      "name": "Al-Thamman-0.11.34.apk",
+      "version": "0.11.34",
+      "size": 3379514,
+      "sha256": "7f63ad74f1cd31c9d0181b4c4c0f50465d1c22c1109a48edc1c941524972d9ae",
+      "url": "https://github.com/moatezabofakher-hub/moatezabofakher-hub.github.io/releases/download/guarantee-android-v0.11.34/Al-Thamman-0.11.34.apk",
+      "updatedAt": "2026-12-08T05:32:50Z"
+    },
+    "main-android": {
+      "id": "848918495",
+      "key": "main-android",
+      "name": "Tiqany-Acc-Main-3.5.187-Build203.apk",
+      "version": "3.5.187 · بناء 203",
+      "size": 6915554,
+      "sha256": "d3017e8c6a634f64b80e9b38f4967c6628e0341904ee615a072a87df3f0f1c4b",
+      "url": "https://github.com/moatezabofakher-hub/moatezabofakher-hub.github.io/releases/download/main-android-v3.5.187-b203/Tiqany-Acc-Main-3.5.187-Build203.apk",
+      "updatedAt": "2026-12-08T05:32:50Z"
+    }
+  }
+}
