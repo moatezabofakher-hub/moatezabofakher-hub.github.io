@@ -1,0 +1,48 @@
+name: Import verified public Tiqany installers
+on:
+  push:
+    branches: [releases/import-signed-apps-20261208]
+    paths: [.github/workflows/import-signed-apps.yml]
+permissions:
+  contents: write
+concurrency: import-verified-tiqany
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {slot: main-android, tag: main-android-v3.5.187-b203, filename: Tiqany-Acc-Main-3.5.187-Build203.apk, sha: d3017e8c6a634f64b80e9b38f4967c6628e0341904ee615a072a87df3f0f1c4b, bytes: 6915554}
+          - {slot: employee-android, tag: employee-android-v3.5.187-b203, filename: Tiqany-Acc-Agent-3.5.187-Build203.apk, sha: 8bd93a2b69c8b483e2e5839cfe0b471cdb54f6104c75ca7aa5f76b8180d1a711, bytes: 5451923}
+          - {slot: guarantee-android, tag: guarantee-android-v0.11.34, filename: Al-Thamman-0.11.34.apk, sha: 7f63ad74f1cd31c9d0181b4c4c0f50465d1c22c1109a48edc1c941524972d9ae, bytes: 3379514}
+          - {slot: guarantee-win64, tag: guarantee-win64-v0.11.34, filename: Al-Thamman-Windows-Setup-0.11.34-x64-Signed.msi, sha: 67107544ca78c5ff41c4200c639859e0ec99e6895da499c0088aa773ff2205fd, bytes: 160665600}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SLOT: ${{ matrix.slot }}
+      FILE: ${{ matrix.filename }}
+      TAG: ${{ matrix.tag }}
+      SHA: ${{ matrix.sha }}
+      BYTES: ${{ matrix.bytes }}
+    steps:
+      - name: Verify and publish the original installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 "https://tiqany-downloads.shimmeringelk368510.chatgpt.site/download/$SLOT" -o "$FILE"
+          test "$(stat -c%s "$FILE")" = "$BYTES"
+          printf '%s  %s\n' "$SHA" "$FILE" | sha256sum -c -
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            remote_sha=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$FILE\") | .digest")
+            if [ "$remote_sha" = "sha256:$SHA" ]; then
+              if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then gh release edit "$TAG" --draft=false --latest=false; fi
+              exit 0
+            fi
+            echo "Existing release requires review"; exit 1
+          fi
+          gh release create "$TAG" "$FILE" --target main --draft --title "$TAG" --notes "حزمة تثبيت التقني الموقّعة. SHA-256: $SHA"
+          digest=$(gh release view "$TAG" --json assets --jq ".assets[] | select(.name == \"$FILE\") | .digest")
+          test "$digest" = "sha256:$SHA"
+          gh release edit "$TAG" --draft=false --latest=false
